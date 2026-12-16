@@ -1,0 +1,14 @@
+name: Uji katalog
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  katalog:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose up -d --build
+      - run: docker compose exec -T app php -l index.php
+      - run: sh uji.sh
+      - if: always()
+        run: docker compose down -v

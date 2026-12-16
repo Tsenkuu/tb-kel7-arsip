@@ -1,0 +1,8 @@
+{
+  "name": "kelompok7/arsip-digital-pemda",
+  "description": "Aplikasi dasar Pertemuan 7-9 untuk Kasus 7: Arsip Digital Dinas Pemda",
+  "type": "project",
+  "require": {
+    "php": "^8.2"
+  }
+}
