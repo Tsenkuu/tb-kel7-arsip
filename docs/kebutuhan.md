@@ -32,6 +32,7 @@ Hasil docker stats dan ab P8 belum tersedia. Gunakan 50 ms CPU per permintaan se
 ### Cara menguji asumsi beban pencarian
 
 Untuk menguji perkiraan beban 1 RPS pada 100 pegawai, dilakukan pengamatan permintaan pencarian selama 10 menit pada pukul 14.00–16.00 di akhir bulan. Jumlah seluruh permintaan pencarian dibagi dengan 600 detik untuk memperoleh nilai RPS aktual. Aktivitas unggah PDF dicatat secara terpisah agar tidak memengaruhi perhitungan beban pencarian. Hasil pengamatan dibandingkan dengan asumsi awal 1 RPS untuk mengetahui apakah kapasitas yang direncanakan sudah sesuai. Angka 1 RPS pada tabel merupakan perkiraan, bukan hasil pengukuran.
+Pengamatan juga perlu mencatat waktu permintaan, jumlah pengguna aktif, dan jumlah pencarian yang berhasil agar hasil pengujian dapat dibandingkan pada periode berikutnya.
 
 RAM per instans = (512 + 500) × 1,3 = 1.315,6 MB, dibulatkan ke 2 GB. Angka ini untuk web saja. Pada layanan terkelola, ukur ulang kebutuhan tanpa menghitung OS penyedia dua kali.
 
