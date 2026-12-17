@@ -30,6 +30,7 @@ Simulasi USD pada akhir tahun pertama untuk 100 pegawai, web 1 vCPU dan 2 GB, DB
 |Tenaga 5 USD/jam × 6, 3, 9 jam|30|15|45|
 |Total|138|146|273|
 
+Dibandingkan alternatif A (VM), alternatif B (PaaS) memiliki kenaikan biaya basis data dan backup sebesar 37 USD per bulan. Namun, penghematan biaya web dan klaster sebesar 14 USD serta penghematan biaya tenaga sebesar 15 USD dapat menutupi sebagian kenaikan tersebut. Dengan demikian, total biaya PaaS menjadi 146 USD per bulan, sedangkan VM sebesar 138 USD per bulan. Selisih biaya akhir adalah 8 USD per bulan berdasarkan asumsi tahun pertama.
 Trafik setara 25.000 unduhan per bulan. B mengasumsikan permintaan interaktif pada jam kerja. C memasukkan biaya node minimum. Belum termasuk pajak, pemindaian fisik, lokasi pemulihan kedua atau migrasi awal. Harga penyimpanan pada 5.600 dan 48.800 GB menjadi 140 dan 1.220 USD per bulan sebelum menghitung ulang komputasi.
 
 ## Matriks keputusan
