@@ -1,5 +1,5 @@
 # Arsitektur arsip digital
-
+Dinas Kearsipan Kabupaten mengelola arsip digital berupa SK, surat, dan peta yang harus disimpan dalam jangka panjang. Petugas arsip bertugas mendaftarkan dokumen hasil pindai dan memastikan klasifikasinya benar. Pegawai dinas dapat mencari serta membaca arsip sesuai unit kerja masing-masing, sedangkan auditor memeriksa riwayat akses untuk memastikan keamanan dan akuntabilitas. Sistem dirancang menggunakan layanan Google Cloud di wilayah Jakarta dengan penyimpanan dokumen dan mekanisme pemulihan arsip. Penjelasan kebutuhan dan keputusan desain dapat dilihat pada [Kebutuhan](kebutuhan.md), [Keputusan](keputusan.md), dan [ADR](adr/).
 ## C4 tingkat 1 · Konteks
 
 ![Diagram C4 tingkat 1](c4-0.svg)
