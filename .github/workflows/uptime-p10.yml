@@ -1,0 +1,41 @@
+name: P10 - Uptime Render 24 jam
+on:
+  push:
+    branches: [uji/uptime-p10]
+    paths: ['.github/workflows/uptime-p10.yml']
+permissions: {}
+concurrency:
+  group: p10-uptime
+  cancel-in-progress: false
+jobs:
+  pantau:
+    runs-on: ubuntu-latest
+    timeout-minutes: 325
+    strategy:
+      max-parallel: 1
+      fail-fast: false
+      matrix:
+        sesi: [1, 2, 3, 4, 5]
+    steps:
+      - name: Periksa health setiap 5 menit
+        env:
+          TZ: Asia/Jakarta
+          SESI: ${{ matrix.sesi }}
+        run: |
+          total=60
+          if [ "$SESI" = 5 ]; then total=49; fi
+          start=$(date +%s)
+          ok=0
+          echo 'WIB | HTTP | Hasil' >> "$GITHUB_STEP_SUMMARY"
+          echo '--- | --- | ---' >> "$GITHUB_STEP_SUMMARY"
+          for ((n=0; n<total; n++)); do
+            ts=$(date '+%F %T')
+            code=$(curl -sS --max-time 90 -o /dev/null -w '%{http_code}' https://tb-kel7-arsip.onrender.com/health || true)
+            status=Gagal
+            if [ "$code" = 200 ]; then status=Berhasil; ok=$((ok+1)); fi
+            echo "P10 $SESI $ts WIB $code $status" 
+            echo "$ts | $code | $status" >> "$GITHUB_STEP_SUMMARY"
+            wait=$((start+300*(n+1)-$(date +%s)))
+            if [ "$wait" -gt 0 ] && { [ "$SESI" != 5 ] || [ "$n" -lt 48 ]; }; then sleep "$wait"; fi
+          done
+          echo "Sesi $SESI berhasil $ok dari $total" | tee -a "$GITHUB_STEP_SUMMARY"
