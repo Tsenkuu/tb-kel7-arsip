@@ -32,5 +32,5 @@ export function handleSummary(data) {
     'P10 | GET /?q=Peta | ' + (data.state.testRunDurationMs / 1000).toFixed(1) + ' s',
     'VU | avg_ms | p95_ms | max_ms | req/s | error_% | requests | THRESHOLDS',
     stat.join(' | '), ''
-  ].join('\\n') };
+  ].join('\n') };
 }
