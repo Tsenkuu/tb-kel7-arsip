@@ -6,7 +6,7 @@ import sys
 folder = Path(sys.argv[1])
 rows = []
 for vu in [1, 25, 50, 100]:
-    lines = (folder / f'{vu}.txt').read_text().splitlines()
+    lines = (folder / f'{vu}.txt').read_text().replace(r'\n', '\n').splitlines()
     values = [s.strip() for s in next(s for s in lines if s.startswith(f'{vu} |')).split('|')]
     v, avg, p95, peak, rate, fail, count = map(float, values[:7])
     assert all(math.isfinite(x) and x >= 0 for x in (avg,p95,peak,rate,fail)) and count > 0
