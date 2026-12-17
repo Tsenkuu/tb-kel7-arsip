@@ -29,6 +29,10 @@ Hasil docker stats dan ab P8 belum tersedia. Gunakan 50 ms CPU per permintaan se
 |Dengan cadangan|1.280 GB|5.600 GB|48.800 GB|
 |Halaman × 8 × RPS|0,8 Mbps|8 Mbps|80 Mbps|
 
+### Cara menguji asumsi beban pencarian
+
+Untuk menguji perkiraan beban 1 RPS pada 100 pegawai, dilakukan pengamatan permintaan pencarian selama 10 menit pada pukul 14.00–16.00 di akhir bulan. Jumlah seluruh permintaan pencarian dibagi dengan 600 detik untuk memperoleh nilai RPS aktual. Aktivitas unggah PDF dicatat secara terpisah agar tidak memengaruhi perhitungan beban pencarian. Hasil pengamatan dibandingkan dengan asumsi awal 1 RPS untuk mengetahui apakah kapasitas yang direncanakan sudah sesuai. Angka 1 RPS pada tabel merupakan perkiraan, bukan hasil pengukuran.
+
 RAM per instans = (512 + 500) × 1,3 = 1.315,6 MB, dibulatkan ke 2 GB. Angka ini untuk web saja. Pada layanan terkelola, ukur ulang kebutuhan tanpa menghitung OS penyedia dua kali.
 
 Simulasi perluasan dinas mengasumsikan 20 GB / 100 = 0,2 GB per pengguna per bulan. Primer = 400 + pengguna × 0,2 × 12 GB. Jika hanya pembaca yang bertambah, volume tetap 640 GB pada tahun pertama. Unduhan 2 MB per detik menambah 16 Mbps di luar tabel.
