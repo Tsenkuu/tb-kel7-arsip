@@ -1,0 +1,26 @@
+name: Validasi bahan uji P10
+on:
+  push:
+    branches: [cek/p10-lokal]
+permissions:
+  contents: read
+jobs:
+  validasi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Uji awal pada salinan main 78b98a4
+        run: |
+          git show 78b98a44145d04220a32c57870f727a9c763b733:index.php > index.php
+          docker compose up -d --build --wait
+          bash tests/fungsi.sh || echo "Bandingkan hasil awal dengan Tabel 1"
+          docker compose logs app | grep -E 'Warning|Error' || true
+      - name: Uji usulan validasi tipe pada database latihan
+        run: |
+          git restore index.php
+          docker compose up -d --build --wait
+          bash tests/fungsi.sh
