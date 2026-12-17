@@ -23,6 +23,15 @@ post(){ testcase "$1" "$2" -b "$tmp/c" -d "token=$token&nomor=$3&jenis=Peta&tang
 post F-02 303 "$n" 'judul=Peta+Uji'
 post F-03 422 "$n-K" 'judul='
 post F-04 400 "$n-A" 'judul[]=x'
+
+# Pastikan nomor dari POST yang ditolak tidak tersimpan.
+testcase F-04b 200 -b "$tmp/c" "$url/?q=$n-A"
+if grep -Fq "<article>Peta · $n-A" "$tmp/body"; then
+  echo "F-04 Gagal: nomor ditemukan dalam katalog"
+  fail=1
+else
+  echo "F-04 | nomor tidak ditemukan dalam katalog | Lulus"
+fi
 testcase F-05 404 "$url/tidak-ada"
 post F-07 409 "$n" 'judul=Peta+Uji'
 testcase F-08 200 "$url/?q=$n"
