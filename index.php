@@ -51,6 +51,12 @@ if ($path === "/healthz") {            // dangkal: proses hidup
             if (!hash_equals($_SESSION['token'], (string)($_POST['token'] ?? ''))) {
                 http_response_code(403); exit('Muat ulang formulir.');
             }
+            foreach (['nomor','judul','jenis','tanggal'] as $field) {
+                if (!is_string($_POST[$field] ?? '')) {
+                    http_response_code(400);
+                    exit('Isian arsip harus berupa teks.');
+                }
+            }
             $no = strtoupper(trim((string)($_POST['nomor'] ?? '')));
             $title = trim((string)($_POST['judul'] ?? ''));
             $type = $_POST['jenis'] ?? '';
