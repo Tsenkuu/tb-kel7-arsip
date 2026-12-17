@@ -29,3 +29,4 @@ for v in 1 25 50 100; do
   if [ "$v" = 1 ] && [ "$rc" != 0 ]; then exit "$rc"; fi
 done
 cat "$out"/{1,25,50,100}.txt
+python3 tests/k6/laporan.py "$out"
