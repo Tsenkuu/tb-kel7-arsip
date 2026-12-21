@@ -93,4 +93,14 @@ main{max-width:1150px;margin:26px auto;padding:0 4%;display:grid;grid-template-c
 <label>Judul<input name="judul" required maxlength="180"></label>
 <label>Jenis<select name="jenis"><?php foreach($types as $type): ?><option><?=$type?></option><?php endforeach ?></select></label>
 <label>Tanggal dokumen<input name="tanggal" type="date" required></label><button>Simpan metadata</button></form></section></main></html>
-<?php } else {http_response_code(404);}
+<?php } elseif ($path === "/lambat" && $method === "GET" && getenv("P11_LAB") === "1") {
+    try {
+        $pdo = db();
+        $pdo->query("SELECT pg_sleep(0.3)");
+        $n = (int) $pdo->query("SELECT count(*) FROM arsip")->fetchColumn();
+        error_log("laporan lambat dibuat, $n arsip");
+        json(["arsip" => $n]);
+    } catch (Throwable $e) {
+        json(["status" => "error"], 503);
+    }
+} else {http_response_code(404);}
