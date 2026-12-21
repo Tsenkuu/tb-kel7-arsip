@@ -1,0 +1,18 @@
+services:
+  lgtm:
+    image: grafana/otel-lgtm:0.37.0
+    ports: ["127.0.0.1:3000:3000"]
+  app:
+    image: tb-app:otel
+    build: {context: ., dockerfile: Dockerfile.otel}
+    environment:
+      P11_LAB: "1"
+      OTEL_PHP_AUTOLOAD_ENABLED: "true"
+      OTEL_SERVICE_NAME: app-${NIM:?isi NIM dulu}
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://lgtm:4318
+      OTEL_EXPORTER_OTLP_PROTOCOL: http/protobuf
+      OTEL_TRACES_EXPORTER: otlp
+      OTEL_LOGS_EXPORTER: otlp
+      OTEL_METRICS_EXPORTER: none
+    depends_on:
+      lgtm: {condition: service_started}
