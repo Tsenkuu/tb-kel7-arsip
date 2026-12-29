@@ -32,3 +32,22 @@ jobs:
         run: |
           echo "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
           docker push "$IMAGE"
+      - name: Deploy
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          HOOK: ${{ secrets.RENDER_DEPLOY_HOOK }}
+        run: |
+          test -n "$HOOK" || { echo "RENDER_DEPLOY_HOOK belum diatur"; exit 1; }
+          echo "Deploy $IMAGE"
+          curl -fsS --max-time 45 -o /dev/null -X POST -G "$HOOK" --data-urlencode "imgURL=$IMAGE"
+      - name: Pantau kesehatan Render setelah permintaan deploy
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          TZ: Asia/Jakarta
+        run: |
+          for i in {1..60}; do
+            code=$(curl -s -m 5 -o /dev/null -w '%{http_code}' https://tb-kel7-arsip.onrender.com/health || true)
+            echo "$(date '+%F %T WIB') $code"
+            sleep 2
+          done
+          test "$code" = 200
