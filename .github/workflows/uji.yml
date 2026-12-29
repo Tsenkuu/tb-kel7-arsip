@@ -6,7 +6,7 @@ jobs:
   katalog:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: docker compose up -d --build
       - run: docker compose exec -T app php -l index.php
       - run: sh uji.sh
