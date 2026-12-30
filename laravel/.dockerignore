@@ -1,0 +1,7 @@
+.env*
+storage
+vendor
+.git
+database/*.sqlite*
+bootstrap/cache
+README.md
