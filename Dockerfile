@@ -2,7 +2,8 @@ FROM php:8.4-apache@sha256:1811802e779f3f1926156ff8d1b299437cc161cd8272c2db0144b
 # konfigurasi PHP produksi: error tidak tampil ke pengguna, dicatat ke log
 RUN mv "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini"
 # ekstensi PostgreSQL untuk PDO
-RUN apt-get update && apt-get install -y --no-install-recommends libpq-dev \
+RUN apt-get update && apt-get install -y --only-upgrade linux-libc-dev \
+ && apt-get install -y --no-install-recommends libpq-dev \
  && docker-php-ext-install pdo_pgsql \
  && rm -rf /var/lib/apt/lists/*
 # Apache mendengarkan di $PORT (bawaan 8080); semua alamat ke index.php
