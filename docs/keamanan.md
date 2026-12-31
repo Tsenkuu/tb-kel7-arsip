@@ -42,3 +42,27 @@ AWS-0132: terima hanya di simulasi lokal. KMS pelanggan ditunda karena biaya dan
 |Ismoyo|K7-02, kerjakan dulu|Hardening, pisahkan konfigurasi Compose|2 lokasi literal → 0|
 |Dafan|K7-03, rencanakan|Hardening, uji konteks keamanan kedua Deployment|0 → 2 Deployment dengan kontrol eksplisit dan readiness lulus|
 |Bagus|K7-02, rencanakan|Hardening, gunakan secretKeyRef pada manifest lab|2 lokasi literal → 0|
+
+## 8. Pembaruan pemeriksaan 31 Desember 2026
+
+Rekap ini memperbarui hasil awal di atas. Bukti aplikasi mengacu pada lab PHP P12 tanggal 29 Desember. Uji Arsiva dicatat terpisah. PR [#14](https://github.com/Tsenkuu/tb-kel7-arsip/pull/14) dan [#15](https://github.com/Tsenkuu/tb-kel7-arsip/pull/15) sudah digabung. PR uji #21 ditutup tanpa merge setelah tahap Scan image gagal. Aturan tambahan D.3 diajukan melalui #24.
+
+### Tabel 7–8 · Penilaian lanjutan
+K7-01 sudah ditangani dengan digest PHP. K7-03 juga mencakup proses induk Apache yang berjalan sebagai root. Tambahan K7-08 adalah cakupan faktor kedua yang belum lengkap. Akses hanya dengan satu faktor meningkatkan dampak kebocoran sandi. K2 × D3 = 6 (sedang, A07). Tinjau seluruh akun dan simpan bukti tanpa kode pemulihan. Dari delapan kelompok temuan teknis termasuk K7-01 yang ditutup, enam sedang dan dua rendah. Kejadian terkait penanganan bukti sensitif dibahas terbatas di laporan kelompok.
+
+### Tabel 2 dan 9 · Hasil terverifikasi
+- Lulus 3, 6, 7, 9, 10, 11, 13, 15, 18 dan 19. Butir 7 menilai pencatatan keputusan, bukan jaminan isolasi.
+- Gagal 4, 5, 8, 16, 17 dan 20. Penilaian 8 meliputi seluruh workflow. Butir 16 dan 17 memakai status terakhir yang dapat diperiksa.
+- Belum terverifikasi 1, 2, 12 dan 14. Bukti lokal dan indikator kesehatan aplikasi tidak membuktikan konfigurasi produksi.
+- Terbukti lulus 10/20 (50%). Target 18/20, kurang 8 butir. Selisih terhadap target adalah −40 poin persentase. Keempat butir terbuka tidak dihitung sebagai gagal.
+- GitHub MFA terkonfirmasi 3/4. Port DB yang dipublikasikan oleh Compose 0. Audit lock asli 0 advisori. Empat lokasi kredensial lab perlu dipisahkan. Waktu penyelesaian CVE belum dapat dihitung.
+
+### Tabel 11 · Rencana setelah penguncian digest
+|PIC|Temuan dan kuadran|Jenis dan pengukuran|Target P13|
+|---|---|---|---|
+|Yoga|K7-05, kerjakan dulu|Hardening, Trivy 4 CRITICAL dan 204 HIGH|0 CRITICAL yang punya perbaikan, tinjau empat CVE setiap hari dan uji ulang digest|
+|Ismoyo|K7-02, kerjakan dulu|Hardening, 2 lokasi literal di Compose|0 lokasi literal dan health lulus|
+|Dafan|K7-03, rencanakan|Hardening, 0 dari 2 Deployment dengan kontrol eksplisit|2 dari 2, readiness lulus|
+|Bagus|K7-02, rencanakan|Hardening, 2 lokasi literal di manifest|0 lokasi literal, referensi Secret diuji|
+
+P11: sampel ketersediaan 24 jam belum membuktikan target 99,9% selama 30 hari. Lanjutkan pengukuran. Tinjau ulang K7-02 sebelum P13 dan aturan bucket saat P14. Prioritaskan perlindungan akun dan penanganan paparan sebelum optimasi.
